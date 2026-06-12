@@ -1,47 +1,49 @@
-# Ignore node modules
+# Dependencies
 node_modules/
 
-# Ignore build folders
+# Next.js and production builds
+.next/
+out/
 dist/
 build/
-.out/
-.next/
 
-# Ignore environment files
+# Environment files
 .env
 .env.local
 .env.development
+.env.development.local
 .env.production
+.env.production.local
 .env.test
+.env.test.local
+!.env.example
 
-# Ignore logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
+# Logs
 logs/
 *.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
 
-# Ignore system files
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+venv/
+.venv/
+env/
+
+# OS and editor files
 .DS_Store
 Thumbs.db
-
-# Ignore editor folders
 .vscode/
 .idea/
 
-# Ignore temp files
-*.tmp
-*.temp
-
-# Ignore package locks (optional)
-package-lock.json
-pnpm-lock.yaml
-yarn.lock
-
-# Ignore coverage
-coverage/
-
-# Ignore cache folders
+# Cache and generated metadata
 .cache/
-.next/cache/
+tsconfig.tsbuildinfo
+
+# Deployment
+.vercel/
+node_modules

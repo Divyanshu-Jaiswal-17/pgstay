@@ -19,10 +19,8 @@ import {
 import { collection, addDoc } from "firebase/firestore"
 import { db } from "@/lib/firebase"
 
-// --- CLOUDINARY CONFIGURATION ---
-// 1. Go to cloudinary.com -> Settings -> Upload -> Add upload preset -> Signing Mode: "Unsigned"
-const CLOUD_NAME = "dl1gryspq"; // <--- Cloud name
-const UPLOAD_PRESET = "pgstay-data"; // <--- Preset name
+const CLOUD_NAME = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || ""
+const UPLOAD_PRESET = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET || ""
 
 const steps = [
   { id: 1, name: "Property Details", icon: Building2 },
@@ -121,6 +119,14 @@ export default function AddPropertyWizard() {
     if (!user) return toast({ title: "Error", description: "You must be logged in.", variant: "destructive" })
     
     if (imageFiles.length === 0) return toast({ title: "No Photos", description: "Please upload at least one photo.", variant: "destructive" })
+
+    if (!CLOUD_NAME || !UPLOAD_PRESET) {
+      return toast({
+        title: "Missing Configuration",
+        description: "Cloudinary environment variables are required before uploading photos.",
+        variant: "destructive",
+      })
+    }
 
     setLoading(true)
     setUploading(true)
